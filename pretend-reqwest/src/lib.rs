@@ -13,7 +13,7 @@ pub use reqwest;
 #[cfg(feature = "blocking")]
 pub use blocking::*;
 
-use pretend::client::{async_trait, Bytes, Client as PClient, Method};
+use pretend::client::{async_trait, Bytes, LocalClient, Method};
 use pretend::{Error, HeaderMap, Response as PResponse, Result, Url};
 use reqwest::Client as RClient;
 use std::mem;
@@ -34,8 +34,8 @@ impl Client {
     }
 }
 
-#[async_trait]
-impl PClient for Client {
+#[async_trait(?Send)]
+impl LocalClient for Client {
     async fn execute(
         &self,
         method: Method,
